@@ -34,17 +34,22 @@ Junie produced, what was fixed by hand — is in [AI_SHOWCASE.md](AI_SHOWCASE.md
 ## Data
 The situation deck is generated from **anonymised aggregate statistics** of
 the official GRID starter data for this hackathon
-(`tools/build_deck.py`): freeze-end and post-plant state buckets (alive
+(`tools/build_deck.py`): freeze-end, first-blood and post-plant state buckets (alive
 counts, economy tier, map-score state) mapped to the historical round-win
 base rate and sample size. Raw GRID data is proprietary, is never committed
 to this repository, and no team/player/map names appear in the game.
-**Real run, 26 Dec 2026:** 79 series processed outside the repo, 3,636
-rounds, 3,628 freeze-end + 2,336 post-plant snapshots, 578 aggregate
-buckets; the shipped deck holds 24 situations (12 freeze-end, 12
-post-plant), each backed by at least 17 professional rounds. Example base
-rates: full-buy vs full-buy freeze-end, map close — attackers won 51% of
-572 rounds; post-plant 5v4 retake state — defenders won 68% of 25 rounds;
-post-plant 3v5 — defenders won 8% of 25 rounds, so the coach call is Save.
+**Real runs, 26 Dec 2026:** morning 79 series / 3,636 rounds; evening the
+corpus was enlarged to **320 series processed outside the repo, 15,819
+rounds, 15,791 freeze-end + 14,661 first-kill + 10,040 post-plant snapshots,
+942 aggregate buckets**; the shipped deck holds 24 situations (8 freeze-end,
+8 post-plant, 8 first-blood), each backed by at least 96 professional rounds.
+First-blood buckets merge the freeze-end state with the first kill's victim
+side (kill events carry delta state only) and count pre-plant first kills
+only. Example base rates: full-buy vs full-buy freeze-end, map close —
+attackers won 51% of 3,484 rounds; first blood for the attackers at full buy
+— attackers won 72% of 1,485 rounds; first blood for the defenders —
+defenders won 69% of 1,847; post-plant 3v5 — defenders won 7% of 120 rounds,
+so the coach call is Save.
 The footer of the game states the deck source. Correct calls are a coach
 heuristic over the aggregate state (economy/numbers), scored against the
 historical base rate — the game does not claim to replay a specific match.

@@ -1,0 +1,38 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:radial-gradient(1200px 700px at 50% -10%,#123a6b,#071527 60%);color:#eaf4ff;min-height:100vh}
+main{max-width:880px;margin:0 auto;padding:24px 18px 40px}
+header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.logo{font-size:34px;font-weight:900;letter-spacing:2px}.logo span{color:#35b6ff}
+.tag{font-weight:700;letter-spacing:3px;color:#9fd8ff;font-size:13px}
+.hud{margin-left:auto;font-weight:800;display:flex;gap:18px;color:#ffd75e}
+.screen{margin-top:28px;text-align:center}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:18px 0}
+.sub{font-size:18px;color:#c6def5;max-width:640px;margin:0 auto 26px;line-height:1.5}
+.big{background:linear-gradient(180deg,#2fb9ff,#0d7fd6);color:#fff;border:0;border-radius:14px;padding:18px 34px;font-size:21px;font-weight:900;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 28px #0d7fd655}
+.big:hover{filter:brightness(1.12)}.big.small{font-size:16px;padding:13px 20px}
+.hint{color:#8fb8d8;margin-top:16px}
+.card{background:#0b2242cc;border:1px solid #2b5d94;border-radius:18px;padding:24px;text-align:left;box-shadow:0 14px 40px #0008}
+.state-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:14px}
+.stat{background:#0e2c55;border-radius:12px;padding:12px 14px}
+.stat .k{font-size:11px;letter-spacing:2px;color:#8fd0ff;font-weight:800}
+.stat .v{font-size:26px;font-weight:900;margin-top:4px}
+.pips{font-size:22px;letter-spacing:4px}.pips .on{color:#35b6ff}.pips .off{color:#33506f}
+.pips.them .on{color:#ff7a6b}
+.sit-head{font-size:24px;font-weight:900}
+.timerwrap{height:12px;background:#0e2c55;border-radius:8px;overflow:hidden;margin-bottom:18px}
+#timerbar{height:100%;width:100%;background:linear-gradient(90deg,#35b6ff,#ffd75e,#ff7a6b);transition:width .1s linear}
+.prompt{font-size:20px;font-weight:800;margin:20px 0 12px}
+.calls{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.call{background:#0e2c55;color:#eaf4ff;border:2px solid #2b5d94;border-radius:16px;padding:22px 10px;font-size:24px;font-weight:900;cursor:pointer}
+.call:hover{border-color:#35b6ff;background:#123a6b}
+.call small{display:block;font-size:12px;color:#8fd0ff;font-weight:700;margin-top:6px;letter-spacing:1px}
+.verdict{font-size:30px;font-weight:900}.good{color:#5eeaa0}.bad{color:#ff9a8a}
+.reveal p{font-size:18px;line-height:1.55;color:#d7eaff}
+.base{background:#0e2c55;border-left:5px solid #ffd75e;border-radius:10px;padding:12px 16px;font-size:17px}
+.board{max-width:460px;margin:26px auto 0;text-align:left}
+.board h3{letter-spacing:2px;color:#8fd0ff;text-align:center}
+.board ol{padding-left:26px;font-size:18px;line-height:1.7}
+.board .pts{float:right;font-weight:900;color:#ffd75e}
+#save-form{display:flex;gap:12px;justify-content:center;margin:22px 0;flex-wrap:wrap}
+#player-name{font-size:18px;padding:13px 16px;border-radius:12px;border:2px solid #2b5d94;background:#0b2242;color:#fff}
+footer{margin-top:34px;text-align:center;color:#6f97ba;font-size:13px;line-height:1.6}
+.title-big{font-size:44px;font-weight:900;color:#ffd75e}

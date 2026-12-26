@@ -5,7 +5,7 @@
   "private": true,
   "description": "Clutch Call: 60-Second Coach \u2014 Cloud9 booth mini game (Category 3)",
   "scripts": {
-    "test": "node --test tests/engine.test.js tests/deck.test.js",
+    "test": "node --test tests/engine.test.js tests/deck.test.js tests/board.test.js",
     "serve": "python3 -m http.server 8000"
   }
 }

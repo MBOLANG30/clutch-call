@@ -36,3 +36,26 @@ h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:18px 0}
 #player-name{font-size:18px;padding:13px 16px;border-radius:12px;border:2px solid #2b5d94;background:#0b2242;color:#fff}
 footer{margin-top:34px;text-align:center;color:#6f97ba;font-size:13px;line-height:1.6}
 .title-big{font-size:44px;font-weight:900;color:#ffd75e}
+
+/* Booth polish (26 Dec 2026 night): attract pull, urgency, reveal viz */
+@keyframes pulse{0%,100%{box-shadow:0 8px 28px #0d7fd655}50%{box-shadow:0 10px 48px #2fb9ffcc}}
+#btn-start{animation:pulse 1.6s ease-in-out infinite;font-size:25px;padding:22px 44px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.screen:not([hidden]){animation:rise .35s ease both}
+.steps{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:26px auto 4px;max-width:720px}
+.step{background:#0e2c55;border:1px solid #2b5d94;border-radius:14px;padding:14px 16px;flex:1 1 180px;text-align:left}
+.step b{display:block;color:#ffd75e;letter-spacing:1px;margin-bottom:5px}
+.step span{color:#c6def5;font-size:15px;line-height:1.45}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.chip{border:2px solid #35b6ff;color:#bfe9ff;border-radius:999px;padding:7px 18px;font-weight:900;letter-spacing:2px}
+#timerbar.danger{background:linear-gradient(90deg,#ff7a6b,#ff3b30)}
+.timerwrap.danger{animation:pulse .5s ease-in-out infinite}
+.call{transition:transform .08s ease,border-color .12s ease,background .12s ease}
+.call:hover{transform:translateY(-3px)}
+.call:active{transform:scale(.97)}
+.call:focus-visible,.big:focus-visible{outline:3px solid #ffd75e;outline-offset:3px}
+.basebar{height:16px;background:#071527;border-radius:8px;overflow:hidden;margin-top:10px;border:1px solid #2b5d94}
+.basebar i{display:block;height:100%;background:linear-gradient(90deg,#0d7fd6,#5eeaa0);border-radius:8px;transition:width .8s ease}
+.verdict{animation:rise .3s ease both}
+.title-big{animation:pulse 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

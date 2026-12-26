@@ -1,5 +1,6 @@
 import { CALLS, SECONDS_PER_CALL, scoreCall, pickSession, gradeSession } from "./engine.js";
 import { DECK, DECK_META } from "./deck.js";
+import { escapeHtml, parseBoard, addScore, topRows } from "./board.js";
 
 const $ = (id) => document.getElementById(id);
 const screens = ["attract", "play", "reveal", "final"];
@@ -19,12 +20,11 @@ function pips(n, cls) {
   for (let i = 0; i < 5; i++) h += `<span class="${i < n ? "on" : "off"}">●</span>`;
   return h + "</span>";
 }
-const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function boardHTML() {
-  const rows = JSON.parse(localStorage.getItem("clutchcall-board") || "[]");
+  const rows = parseBoard(localStorage.getItem("clutchcall-board"));
   if (!rows.length) return "";
   return `<div class="board"><h3>🏆 BOOTH LEADERBOARD</h3><ol>` +
-    rows.slice(0, 5).map((r) => `<li>${esc(r.name)} <span class="pts">${Number(r.score) || 0}</span></li>`).join("") + "</ol></div>";
+    topRows(rows, 5).map((r) => `<li>${escapeHtml(r.name)} <span class="pts">${Number(r.score) || 0}</span></li>`).join("") + "</ol></div>";
 }
 function renderBoards() { $("board-attract").innerHTML = boardHTML(); $("board-final").innerHTML = boardHTML(); }
 
@@ -98,10 +98,8 @@ $("btn-next").onclick = nextRound;
 $("save-form").onsubmit = (e) => {
   e.preventDefault();
   const name = ($("player-name").value.trim() || "Coach").slice(0, 14);
-  const rows = JSON.parse(localStorage.getItem("clutchcall-board") || "[]");
-  rows.push({ name, score: gradeSession(results).total });
-  rows.sort((a, b) => b.score - a.score);
-  localStorage.setItem("clutchcall-board", JSON.stringify(rows.slice(0, 10)));
+  const rows = parseBoard(localStorage.getItem("clutchcall-board"));
+  localStorage.setItem("clutchcall-board", JSON.stringify(addScore(rows, { name, score: gradeSession(results).total })));
   $("save-form").hidden = true; renderBoards();
 };
 document.addEventListener("keydown", (e) => {

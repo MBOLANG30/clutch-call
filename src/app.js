@@ -19,11 +19,12 @@ function pips(n, cls) {
   for (let i = 0; i < 5; i++) h += `<span class="${i < n ? "on" : "off"}">●</span>`;
   return h + "</span>";
 }
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function boardHTML() {
   const rows = JSON.parse(localStorage.getItem("clutchcall-board") || "[]");
   if (!rows.length) return "";
   return `<div class="board"><h3>🏆 BOOTH LEADERBOARD</h3><ol>` +
-    rows.slice(0, 5).map((r) => `<li>${r.name} <span class="pts">${r.score}</span></li>`).join("") + "</ol></div>";
+    rows.slice(0, 5).map((r) => `<li>${esc(r.name)} <span class="pts">${Number(r.score) || 0}</span></li>`).join("") + "</ol></div>";
 }
 function renderBoards() { $("board-attract").innerHTML = boardHTML(); $("board-final").innerHTML = boardHTML(); }
 
@@ -58,6 +59,9 @@ function nextRound() {
   timer = setInterval(() => {
     const left = Math.max(0, deadline - performance.now());
     $("timerbar").style.width = (left / (SECONDS_PER_CALL * 1000) * 100) + "%";
+    const danger = left <= 3000;
+    $("timerbar").classList.toggle("danger", danger);
+    document.querySelector(".timerwrap").classList.toggle("danger", danger);
     if (left <= 0) answer(null);
   }, 50);
 }
@@ -73,7 +77,8 @@ function answer(choice) {
     <div class="verdict ${right ? "good" : "bad"}">${choice === null ? "⏱ Time! No call made." : right ? `✅ That's the coach call! +${points}` : `❌ The coach call was ${s.correctCall}.`}</div>
     <p>${s.outcome}</p>
     <div class="base">📊 <b>Base rate:</b> teams in this anonymised state bucket won the round <b>${s.baseRate}%</b> of the time
-    across <b>${s.sample.toLocaleString()}</b> professional rounds in the GRID aggregate.</div></div>`;
+    across <b>${s.sample.toLocaleString()}</b> professional rounds in the GRID aggregate.
+    <div class="basebar" role="img" aria-label="Base rate ${s.baseRate} percent"><i style="width:${s.baseRate}%"></i></div></div></div>`;
   idx++; hud();
   $("btn-next").textContent = idx >= session.length ? "SEE MY COACH RATING →" : "NEXT ROUND →";
   show("reveal");

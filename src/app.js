@@ -46,7 +46,7 @@ function nextRound() {
       <div class="stat"><div class="k">OPPONENTS ALIVE</div><div class="v">${pips(s.aliveThem, "them")} ${s.aliveThem}</div></div>
       <div class="stat"><div class="k">SPIKE</div><div class="v">${s.spike}</div></div>
       <div class="stat"><div class="k">ROUND CLOCK</div><div class="v">${s.clock}</div></div>
-      <div class="stat"><div class="k">SCORE (MAP)</div><div class="v">${s.scoreUs} – ${s.scoreThem}</div></div>
+      <div class="stat"><div class="k">MAP STATE</div><div class="v">${s.scoreLabel}</div></div>
       <div class="stat"><div class="k">YOUR ECONOMY</div><div class="v">${s.economy}</div></div>
     </div>`;
   $("calls").innerHTML = CALLS.map((c, i) =>
@@ -70,10 +70,10 @@ function answer(choice) {
   results.push({ points, choice });
   const right = points > 0;
   $("reveal").innerHTML = `<div class="reveal">
-    <div class="verdict ${right ? "good" : "bad"}">${choice === null ? "⏱ Time! No call made." : right ? `✅ That's the pro call! +${points}` : `❌ The pros called ${s.correctCall}.`}</div>
+    <div class="verdict ${right ? "good" : "bad"}">${choice === null ? "⏱ Time! No call made." : right ? `✅ That's the coach call! +${points}` : `❌ The coach call was ${s.correctCall}.`}</div>
     <p>${s.outcome}</p>
-    <div class="base">📊 <b>Base rate:</b> teams in this exact state won the round <b>${s.baseRate}%</b> of the time
-    across <b>${s.sample.toLocaleString()}</b> professional rounds in the deck.</div></div>`;
+    <div class="base">📊 <b>Base rate:</b> teams in this anonymised state bucket won the round <b>${s.baseRate}%</b> of the time
+    across <b>${s.sample.toLocaleString()}</b> professional rounds in the GRID aggregate.</div></div>`;
   idx++; hud();
   $("btn-next").textContent = idx >= session.length ? "SEE MY COACH RATING →" : "NEXT ROUND →";
   show("reveal");
@@ -83,7 +83,7 @@ function finish() {
   $("final").innerHTML = `<div style="text-align:center">
     <div class="k" style="letter-spacing:3px;color:#8fd0ff;font-weight:800">YOUR COACH RATING</div>
     <div class="title-big">${g.title}</div>
-    <p style="font-size:20px">${g.correct}/${g.rounds} pro calls matched · <b>${g.total} points</b></p></div>`;
+    <p style="font-size:20px">${g.correct}/${g.rounds} coach calls matched · <b>${g.total} points</b></p></div>`;
   $("save-form").hidden = false;
   renderBoards(); show("final");
 }

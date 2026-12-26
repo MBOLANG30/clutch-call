@@ -1,0 +1,1 @@
+{"name":"clutch-call","version":"1.0.0","type":"module","private":true,"description":"Clutch Call: 60-Second Coach — Cloud9 booth mini game (Category 3)","scripts":{"test":"node --test tests/engine.test.js","serve":"python3 -m http.server 8000"}}

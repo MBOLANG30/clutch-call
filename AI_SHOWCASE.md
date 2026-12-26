@@ -45,3 +45,19 @@ this hackathon), running headless/interactive on Linux.
   staged. Junie tasks continue through the build window and this log will
   grow with real prompts/diffs only. Nothing here is staged: if Junie did
   not produce it, this file will not claim it did.
+- 26 Dec 2026 ~21:00 WIB: **second full Junie coding task completed**
+  after a fresh JetBrains account sign-in by the developer (the morning
+  session had not survived on the build VM; a wrapper now rebuilds the
+  egress truststore on every Junie launch). Prompt: refactor the
+  leaderboard into a pure `src/board.js` module (`escapeHtml`,
+  `parseBoard`, `addScore`, `topRows`) preserving storage shape,
+  sorting, caps and escaping; wire `src/app.js` to it; add
+  `tests/board.test.js` acceptance tests (escaping, malformed-storage
+  parsing, sort/cap, non-mutating top rows); extend the test script;
+  run the suite. Junie read the app, created both files, edited
+  `src/app.js` and `package.json`, hit one failing test run mid-task,
+  fixed it, and reported: "`npm test`: 15 tests passed" (9 existing +
+  6 new board tests), model GPT-6.1 Terra High Eco, logged model cost
+  ~0.0505 credits. Verified independently after the task: `npm test`
+  15/15 pass, headless attract-screen render clean with no JS errors,
+  diff reviewed before push.

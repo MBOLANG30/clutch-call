@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clutch Call: 60-Second Coach</title>
+<meta name="description" content="Booth mini game: make the coach's call in real anonymised pro-round situations.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div class="logo">CLUTCH<span>CALL</span></div>
+    <div class="tag">60-SECOND COACH</div>
+    <div id="hud" class="hud" hidden>
+      <span id="hud-round"></span><span id="hud-score"></span>
+    </div>
+  </header>
+
+  <section id="screen-attract" class="screen">
+    <h1>You are the coach.<br>8 rounds. 8 seconds a call.</h1>
+    <p class="sub">Every situation is a professional tactical-shooter round state —
+    alive counts, spike, clock, economy. Read the state, make the call the pros made —
+    <b>Push · Hold · Save · Retake</b> — then see what actually happened.</p>
+    <button id="btn-start" class="big">▶ &nbsp;START COACHING</button>
+    <p class="hint">Tap, click, or keys 1–4 · ~70 seconds · leaderboard stays on this booth</p>
+    <div id="board-attract"></div>
+  </section>
+
+  <section id="screen-play" class="screen" hidden>
+    <div class="timerwrap"><div id="timerbar"></div></div>
+    <div id="situation" class="card"></div>
+    <p class="prompt">Coach, what's the call?</p>
+    <div id="calls" class="calls"></div>
+  </section>
+
+  <section id="screen-reveal" class="screen" hidden>
+    <div id="reveal" class="card"></div>
+    <button id="btn-next" class="big">NEXT ROUND →</button>
+  </section>
+
+  <section id="screen-final" class="screen" hidden>
+    <div id="final" class="card"></div>
+    <form id="save-form">
+      <input id="player-name" maxlength="14" placeholder="Your booth name" autocomplete="off">
+      <button class="big small" type="submit">SAVE TO LEADERBOARD</button>
+    </form>
+    <div id="board-final"></div>
+    <button id="btn-again" class="big">↻ &nbsp;NEXT PLAYER</button>
+  </section>
+
+  <footer id="deck-note"></footer>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

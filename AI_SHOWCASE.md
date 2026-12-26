@@ -33,7 +33,15 @@ this hackathon), running headless/interactive on Linux.
   coach-rating design and were reviewed before being relied on.
 - 26 Dec 2026: GRID aggregate pipeline run (79 series, 3,636 rounds) and
   the simulated deck replaced with the aggregate pro-data deck; see README
-  "Data" for the numbers. Pipeline code is human-written and reviewed;
-  Junie tasks continue through the build window and this log will grow with
-  real prompts/diffs only. Nothing here is staged: if Junie did not produce
-  it, this file will not claim it did.
+  "Data" for the numbers. Pipeline code is human-written and reviewed.
+- 26 Dec 2026 evening: corpus enlarged to 320 series / 15,819 rounds and
+  first-blood situations added (freeze-end state merged with the first
+  kill's victim side, pre-plant only); booth polish (attract steps, timer
+  urgency, base-rate bar) and a leaderboard name-escaping fix. This evening
+  work was done by the human/agent pair, NOT Junie: the Junie account
+  session from the morning was no longer present on the build VM and the
+  token route failed authorisation, so the next Junie task is queued behind
+  a fresh account sign-in by the developer. Recorded plainly rather than
+  staged. Junie tasks continue through the build window and this log will
+  grow with real prompts/diffs only. Nothing here is staged: if Junie did
+  not produce it, this file will not claim it did.

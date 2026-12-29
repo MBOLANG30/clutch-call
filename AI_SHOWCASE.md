@@ -61,3 +61,24 @@ this hackathon), running headless/interactive on Linux.
   ~0.0505 credits. Verified independently after the task: `npm test`
   15/15 pass, headless attract-screen render clean with no JS errors,
   diff reviewed before push.
+- 29 Dec 2026 18:27 WIB: **third Junie coding task completed** after
+  another fresh JetBrains account sign-in by the developer (the 26 Dec
+  session had again not survived a VM replacement; manual authorisation
+  code route). Prompt: add a pure exported `bestStreak(results)` to
+  `src/engine.js` (longest run of consecutive correct calls, `points > 0`
+  convention, empty array → 0), five `node:test` cases (empty, none
+  correct, all correct, middle streak, end streak), show "Best streak: N"
+  on the final screen in `src/app.js`, do not touch the deck/GRID data,
+  run `npm test`. Junie read the engine/app/tests, edited the three
+  files, ran the suite itself and reported all 20 tests passing, model
+  GPT-6.1 Terra High Eco, ~0.04 credits shown spent at task end.
+  Verified independently: diff reviewed, `npm test` 20/20 pass.
+- 29 Dec 2026 ~18:29 WIB: **fourth Junie coding task completed** in the
+  same session. Prompt: accessibility pass on the final screen —
+  screen-reader announcement of the coach rating and an associated label
+  for the player-name input, visual design unchanged, deck untouched,
+  run `npm test`. Junie added a polite `role="status"` live region in
+  `index.html`, wired `finish()`/`start()` in `src/app.js` to announce
+  and clear it, added a visually hidden "Player name" label, and
+  reported all 20 tests passing (0.10 credits cumulative for the
+  session). Verified independently: diff reviewed, `npm test` 20/20.

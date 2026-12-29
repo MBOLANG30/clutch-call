@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { scoreCall, coachTitle, shuffleDeck, pickSession, gradeSession, maxScore } from "../src/engine.js";
+import { scoreCall, coachTitle, shuffleDeck, pickSession, gradeSession, maxScore, bestStreak } from "../src/engine.js";
 
 const sit = { correctCall: "Hold" };
 
@@ -35,4 +35,19 @@ test("gradeSession totals and titles", () => {
   const g = gradeSession([{ points: 150 }, { points: 0 }]);
   assert.equal(g.total, 150);
   assert.equal(g.correct, 1);
+});
+test("bestStreak is zero for an empty session", () => {
+  assert.equal(bestStreak([]), 0);
+});
+test("bestStreak is zero when there are no correct calls", () => {
+  assert.equal(bestStreak([{ points: 0 }, { points: -1 }]), 0);
+});
+test("bestStreak counts all consecutive correct calls", () => {
+  assert.equal(bestStreak([{ points: 100 }, { points: 125 }, { points: 150 }]), 3);
+});
+test("bestStreak finds a streak in the middle", () => {
+  assert.equal(bestStreak([{ points: 100 }, { points: 0 }, { points: 125 }, { points: 150 }, { points: 0 }]), 2);
+});
+test("bestStreak finds a streak at the end", () => {
+  assert.equal(bestStreak([{ points: 0 }, { points: 100 }, { points: 125 }, { points: 150 }]), 3);
 });

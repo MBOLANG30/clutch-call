@@ -34,6 +34,16 @@ export function pickSession(deck, rounds = SESSION_ROUNDS, rng = Math.random) {
   return shuffleDeck(deck, rng).slice(0, Math.min(rounds, deck.length));
 }
 
+export function bestStreak(results) {
+  let best = 0;
+  let current = 0;
+  for (const result of results) {
+    current = result.points > 0 ? current + 1 : 0;
+    best = Math.max(best, current);
+  }
+  return best;
+}
+
 export function gradeSession(results) {
   const total = results.reduce((s, r) => s + r.points, 0);
   const correct = results.filter((r) => r.points > 0).length;

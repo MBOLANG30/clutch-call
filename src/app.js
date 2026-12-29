@@ -1,4 +1,4 @@
-import { CALLS, SECONDS_PER_CALL, scoreCall, pickSession, gradeSession } from "./engine.js";
+import { CALLS, SECONDS_PER_CALL, scoreCall, pickSession, gradeSession, bestStreak } from "./engine.js";
 import { DECK, DECK_META } from "./deck.js";
 import { escapeHtml, parseBoard, addScore, topRows } from "./board.js";
 
@@ -29,6 +29,7 @@ function boardHTML() {
 function renderBoards() { $("board-attract").innerHTML = boardHTML(); $("board-final").innerHTML = boardHTML(); }
 
 function start() {
+  $("coach-rating-status").textContent = "";
   session = pickSession(DECK); idx = 0; results = [];
   nextRound();
 }
@@ -85,10 +86,11 @@ function answer(choice) {
 }
 function finish() {
   const g = gradeSession(results);
+  $("coach-rating-status").textContent = `Your coach rating: ${g.title}`;
   $("final").innerHTML = `<div style="text-align:center">
     <div class="k" style="letter-spacing:3px;color:#8fd0ff;font-weight:800">YOUR COACH RATING</div>
     <div class="title-big">${g.title}</div>
-    <p style="font-size:20px">${g.correct}/${g.rounds} coach calls matched · <b>${g.total} points</b></p></div>`;
+    <p style="font-size:20px">${g.correct}/${g.rounds} coach calls matched · Best streak: ${bestStreak(results)} · <b>${g.total} points</b></p></div>`;
   $("save-form").hidden = false;
   renderBoards(); show("final");
 }

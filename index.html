@@ -48,6 +48,7 @@
   <section id="screen-final" class="screen" hidden>
     <div id="final" class="card"></div>
     <form id="save-form">
+      <label for="player-name" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Player name</label>
       <input id="player-name" maxlength="14" placeholder="Your booth name" autocomplete="off">
       <button class="big small" type="submit">SAVE TO LEADERBOARD</button>
     </form>
@@ -56,6 +57,7 @@
   </section>
 
   <footer id="deck-note"></footer>
+  <div id="coach-rating-status" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"></div>
 </main>
 <script type="module" src="src/app.js"></script>
 </body>
